@@ -6,9 +6,6 @@
   - [2.2. TypeScript Main Features:](#22-typescript-main-features)
   - [2.3. JavaScript Vs TypeScript](#23-javascript-vs-typescript)
   - [2.4. Inference vs Explicit Typing (Type Annotation):](#24-inference-vs-explicit-typing-type-annotation)
-    - [2.4.1. Inference:](#241-inference)
-    - [2.4.2. Explicit Typing (Type Annotation):](#242-explicit-typing-type-annotation)
-    - [2.4.3. When to use what:](#243-when-to-use-what)
 - [3. Number, Boolean, String:](#3-number-boolean-string)
 - [4. Any, Unknown, Undefined, Null \& Never,](#4-any-unknown-undefined-null--never)
 - [5. Literal, readonly and as const:](#5-literal-readonly-and-as-const)
@@ -64,7 +61,6 @@ By using the -g flag, we install TypeScript globally on our computer. But when w
 ```bash
 npm install -D typescript
 ```
-Now TypeScript is installed only inside that project.
 
 
 - step 3: First program: 
@@ -77,7 +73,7 @@ console.log(str)
 
 - step 4: How to See Output:
 
-  - Option 1: Using Node.js directly (Node 22.6.0+)
+  - Option 1: Using Node.js directly (Node 22.6.0+):
 
 ```bash
 node index.ts
@@ -96,26 +92,27 @@ Starting from Node.js v22.6.0, Node introduced Type Stripping. Type Stripping me
 
 So Node is NOT running TypeScript directly. It removes the types first, then runs JavaScript behind the scenes. But remember It only can remove basic type annotations. So advance TS features like enum, namespace etc  might not works. For that case we need to manually compiled the ts code by using TypeScript Compiler `tsc` to convert ts to js. 
 
-  - Option 2: Using TypeScript Compiler (TSC)
-Compile the file manually using TypeScript Compiler:
+  - Option 2: Using TypeScript Compiler (TSC):
 
 ```bash
-// if we used npm install -g typescript
+// for npm install -g typescript
+
 tsc index.ts
 ```
 
 ```bash
-// if we used npm install -D typescript
+// for npm install -D typescript
+
 npx tsc index.ts
 ```
-Now we can see a new index.js file create, se basically TSC convert you index.ts to index.js:
+Now we can see a new index.js file is created, because TSC convert index.ts to index.js:
 
 ```js
 // index.js
 var str = 'Hello World';
 console.log(str);
 ```
-so, now our code runner extension on vs code works, or we can see output manually by using:
+so, now our code runner extension on vs code works on the js file, or we can see output manually by using:
 
 ```bash
 node index.js`: 
@@ -171,9 +168,7 @@ TypeScript is a superset of JavaScript that design to make large-scale applicati
 ## 2.4. Inference vs Explicit Typing (Type Annotation): 
 In TypeScript there are two main ways to handle types: 
 
-### 2.4.1. Inference:
-
-Type inference is when TypeScript guess and assigns a type automatically based on the value or context.
+1. `Inference`: When TypeScript automatically guesses a type based on the value or context, its called type inference.
 
 ```ts
 let age = 20; // let age: number
@@ -185,40 +180,41 @@ let active = true;  // let active: boolean
 ![alt text](./assets/images/typeScript-introduction/type-infers.png)
 
 ```ts
-const user = {
-    name: "Alice", // (property) name: string
-    age: 30, // (property) age: number
-    isAdmin: true // (property) isAdmin: boolean
-};
-```
-
-```ts
 const id = 2; // const id: 2
 ```
+
 **Note:** here, id types is set to 2, Because const data types are immutable.
 
-### 2.4.2. Explicit Typing (Type Annotation): 
-Explicit typing is when we assigns the type ourself. Means here, we manually define the type.
-
+2. `Explicit Typing (Type Annotation)`: When we manually define the type, its called explicit typing or type annotation. 
+    
 ```ts
 let age: number = 20;
 let name: string = "Tamim";
 let isAdmin: boolean = false;
 ```
 
-### 2.4.3. When to use what: 
+Note: 
 - Use inference for small, local variables.
 - Use explicit typing for important or shared code.
 
 # 3. Number, Boolean, String:
+- Number: 
 
 ```ts
 let age: number = 25;
 let price: number = 99.99;
+```
 
+- Boolean:
+
+```ts
 let isLoggedIn: boolean = true;
 let hasPaid: boolean = false;
+```
 
+- String:
+
+```ts
 let username: string = "Tamim";
 let greeting: string = `Hello, ${username}!`;
 ```
@@ -245,7 +241,7 @@ something = true;       // boolean
 something = [1, 2, 3]; // array
 ```
 
-**Note:** if a variable are empty ts by default infer it to any type, so we can assign any value to it.
+**Note:** if a variable are empty ts by default infer it to any type.
 
 Since, any bypasses type safety, TypeScript will not prevent invalid operations:
 
@@ -300,6 +296,7 @@ console.log(b); // undefined
 // or 
 let c: undefined = undefined;
 c = "hi" // Type '"hi"' is not assignable to type 'undefined'.
+console.log(c); // hi
 ```
 
 
@@ -323,12 +320,18 @@ console.log(selectedUser); // null
 function throwError(message: string): never {
   throw new Error(message);
 }
+
+throwError("This is an error message.");
 ```
 
 ```ts
 function infiniteLoop(): never {
-  while (true) {}
+    while (true) {
+        console.log("Running...");
+    }
 }
+
+infiniteLoop(); // This will run indefinitely (never finishes) and never return.
 ```
 
 #  5. Literal, readonly and as const:
